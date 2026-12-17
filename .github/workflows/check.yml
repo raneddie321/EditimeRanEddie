@@ -1,0 +1,34 @@
+name: Verify Editime
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx prettier --check api server tests public
+      - run: npm run build
+      - run: npm test
+      - run: npm audit --omit=dev --audit-level=high
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew :android:testDebugUnitTest :android:assembleDebug :android:lintVitalRelease :android:bundleRelease :android:assembleDebugAndroidTest
+      - uses: actions/upload-artifact@v4
+        with:
+          name: development-artifacts
+          path: |
+            android/build/outputs/apk/debug/*.apk
+            android/build/outputs/bundle/release/*.aab
