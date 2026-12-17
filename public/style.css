@@ -212,37 +212,6 @@ p {
   display: grid;
   align-items: center;
 }
-.shot {
-  position: relative;
-  overflow: hidden;
-  border-radius: 18px;
-  background: #121315;
-  aspect-ratio: 1.45;
-}
-.shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: filter 0.8s;
-}
-.shot strong {
-  position: absolute;
-  bottom: 12%;
-  left: 0;
-  width: 100%;
-  text-align: center;
-  color: white;
-  font-size: 3vw;
-  letter-spacing: 0.05em;
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-.stage[data-step="1"] img {
-  filter: grayscale(1);
-}
-.stage[data-step="2"] strong {
-  opacity: 1;
-}
 .steps {
   flex: 1;
 }
@@ -385,13 +354,6 @@ footer .brand {
     background: #fafafa;
     z-index: 1;
   }
-  .shot {
-    max-height: 40svh;
-    width: 100%;
-  }
-  .shot strong {
-    font-size: 6vw;
-  }
   article {
     min-height: 68svh;
     justify-content: flex-start;
@@ -425,5 +387,83 @@ footer .brand {
   article {
     min-height: 0;
     padding: 55px 0;
+  }
+}
+#watch {
+  border: none;
+  color: white;
+  gap: 12px;
+}
+dialog {
+  width: min(94vw, 1050px);
+  padding: 0;
+  border: 0;
+  background: #0a0d14;
+  color: white;
+  border-radius: 18px;
+}
+dialog::backdrop {
+  background: #030913cc;
+}
+video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+dialog p {
+  padding: 16px 20px;
+  font-size: 14px;
+  color: #d8dbe1;
+}
+#close {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: #333b;
+  border-radius: 50%;
+  font-size: 26px;
+  z-index: 2;
+}
+.devices {
+  width: 100%;
+  aspect-ratio: 1.32;
+  position: relative;
+}
+.devices div {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+.devices img {
+  position: absolute;
+  display: block;
+  border: clamp(4px, 0.55vw, 10px) solid #191b1e;
+  border-radius: 4% / 6%;
+  width: 92%;
+  box-shadow: 0 16px 32px #13203522;
+}
+.devices img + img {
+  width: 26%;
+  bottom: 0;
+  right: 0;
+  border-radius: 14% / 7%;
+  border-width: clamp(3px, 0.35vw, 7px);
+}
+.stage:not([data-step]) .devices div:first-child,
+.stage[data-step="0"] .devices div:first-child,
+.stage[data-step="1"] .devices div:nth-child(2),
+.stage[data-step="2"] .devices div:last-child {
+  opacity: 1;
+  visibility: visible;
+}
+@media (max-width: 760px) {
+  .devices {
+    width: min(88vw, 53svh);
+    margin: auto;
   }
 }

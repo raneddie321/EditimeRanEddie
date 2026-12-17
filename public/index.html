@@ -54,9 +54,26 @@
             />
             it by hand and export on your device.
           </p>
-          <a class="pill blue" href="#workflow"
-            >Explore Editime <span aria-hidden="true">↓</span></a
-          >
+          <button id="watch" class="pill blue">
+            <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true">
+              <path fill="currentColor" d="M2 1L15 9 2 17Z" /></svg
+            >Watch demo
+          </button>
+          <dialog aria-label="Editime development preview">
+            <button id="close" aria-label="Close video">×</button>
+            <video controls playsinline preload="none" src="/guide.mp4">
+              <track
+                kind="captions"
+                src="/guide.vtt"
+                srclang="en"
+                label="English"
+                default
+              />
+            </video>
+            <p>
+              Android UI test captures · Sample project · Synthetic narration
+            </p>
+          </dialog>
         </div>
         <div class="rail">
           <button class="swap" aria-label="Previous scene">←</button>
@@ -69,10 +86,36 @@
       </section>
       <section id="workflow">
         <div class="stage">
-          <div class="shot">
-            <img src="wave.webp" alt="Example cover photo" /><strong
-              >FIRST LIGHT</strong
-            >
+          <div class="devices">
+            <div>
+              <img
+                alt="Tablet prompt"
+                src="/tablet-prompt.webp"
+                loading="lazy"
+              /><img
+                alt="Phone prompt"
+                src="/phone-prompt.webp"
+                loading="lazy"
+              />
+            </div>
+            <div>
+              <img
+                alt="Tablet chat"
+                src="/tablet-chat.webp"
+                loading="lazy"
+              /><img alt="Phone chat" src="/phone-chat.webp" loading="lazy" />
+            </div>
+            <div>
+              <img
+                alt="Tablet settings"
+                src="/tablet-settings.webp"
+                loading="lazy"
+              /><img
+                alt="Phone settings"
+                src="/phone-settings.webp"
+                loading="lazy"
+              />
+            </div>
           </div>
         </div>
         <div class="steps">
@@ -80,16 +123,16 @@
             <small>01 &nbsp; / &nbsp; Chat</small>
             <h2>Start with a sentence.</h2>
             <p>
-              Try “trim first 2s and mute”. Editime applies both commands to the
+              Try “trim first 1s and mute”. Editime applies both commands to the
               selected clip. A short list of commands works offline.
             </p>
           </article>
           <article>
             <small>02 &nbsp; / &nbsp; Edit</small>
-            <h2>Find the frame.</h2>
+            <h2>Check the cut.</h2>
             <p>
-              Split a clip, change the order or switch to black and white. Undo
-              brings back the previous cut.
+              The five-second test clip now runs four seconds. Open Edit to
+              split or reorder clips, or undo to bring back the previous cut.
             </p>
           </article>
           <article>

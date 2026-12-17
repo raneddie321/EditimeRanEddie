@@ -7,7 +7,6 @@ function select(i) {
     f.setAttribute("aria-pressed", String(i === j));
     photos[j].classList.toggle("hidden", i !== j);
   });
-  document.querySelector(".shot img").src = photos[i].src;
 }
 frames.forEach((f, i) => (f.onclick = () => select(i)));
 document
@@ -27,3 +26,11 @@ if ("IntersectionObserver" in window) {
     observer.observe(el);
   });
 }
+const modal = document.querySelector("dialog"),
+  video = modal.querySelector("video");
+document.querySelector("#watch").onclick = () => {
+  modal.showModal();
+  video.play().catch(() => {});
+};
+document.querySelector("#close").onclick = () => modal.close();
+modal.addEventListener("close", () => video.pause());
