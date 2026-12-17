@@ -134,7 +134,7 @@ public class MainActivity extends Activity {
     void open(Project project){p=project;selected=tab=0;release();position=0;draft="";draw();}
     void release(){if(player!=null){position=player.getCurrentPosition();player.release();player=null;}}
     protected void onStop(){if(player!=null)player.pause();super.onStop();}
-    protected void onDestroy(){release();if(job!=null){job.cancel();temp.delete();}if(busy!=null)busy.dismiss();io.shutdown();super.onDestroy();}
+    protected void onDestroy(){release();if(job!=null){job.cancel();temp.delete();}if(busy!=null)busy.dismiss();io.shutdownNow();super.onDestroy();}
     public void onBackPressed(){if(p!=null)open(null);else super.onBackPressed();}
     void draw(){
         release();
@@ -188,7 +188,12 @@ public class MainActivity extends Activity {
         }
         all.sort(Comparator.comparingLong((Project a)->a.updated).reversed());
         for(Project a:all)button(body,a.name+"   ·   "+android.text.format.DateUtils.getRelativeTimeSpanString(a.updated),false,()->open(a));
-        if(token!=null){button(body,"RanEddie ID",false,()->browse(ID+"/account"));button(body,t("Cloud projects","פרויקטים בענן"),false,this::remote);}
+        if(token!=null){
+            button(body,t("Credit balance","יתרת נקודות"),false,()->async(()->{
+                int balance=call(API+"credits",token,null).getInt("balance");
+                return ()->note(t("Credits remaining ","יתרה ")+balance);
+            }));
+            button(body,"RanEddie ID",false,()->browse(ID+"/account"));button(body,t("Cloud projects","פרויקטים בענן"),false,this::remote);}
         button(body,token==null?"RanEddie ID":t("Sign out","יציאה"),false,()->{
             prefs.edit().remove("guest").apply();getSharedPreferences("session",0).edit().clear().apply();owner=token=null;draw();
         });
@@ -197,6 +202,8 @@ public class MainActivity extends Activity {
         label(body,t("Output height","גובה פלט"),19);
         var row=box(body,true);
         for(int h:new int[]{480,720,1080,1440,2160})fill(button(row,""+h,p.height==h,()->{p.height=h;save();draw();}));
+        if(!p.past.isEmpty())button(body,t("Undo last change","ביטול שינוי אחרון"),false,()->{p.undo(false);save();draw();});
+        if(!p.future.isEmpty())button(body,t("Redo last change","שחזור שינוי"),false,()->{p.undo(true);save();draw();});
         button(body,t("Rename","שינוי שם"),false,()->ask(t("Name","שם"),p.name,s->{if(!s.isEmpty()){p.name=s;save();draw();}}));
         button(body,t("Duplicate project","שכפול פרויקט"),false,()->{p.id=UUID.randomUUID().toString();p.remote=0;p.name+=" (2)";save();draw();});
         if(token!=null)button(body,t("Sync snapshot","שמירת עותק בענן"),false,this::sync);
@@ -277,7 +284,7 @@ public class MainActivity extends Activity {
     }
     void chat(){
         label(body,t("Editing ","עריכת ")+p.clips.get(selected).label,22);
-        label(body,t("Local commands in English","פקודות מקומיות באנגלית")+"\n“trim first 2s and mute”  ·  “split at 3s”\n“mono”  ·  “rotate”  ·  “caption שלום”",15);
+        label(body,t("Local commands in English","פקודות מקומיות באנגלית")+"\n“trim first 2s and mute”  ·  “split at 3s”\n“remove pauses”  ·  “mono”  ·  “rotate”  ·  “caption שלום”",15);
         for(String line:p.chat)label(body,line,16);
         button(body,t("Preview","תצוגה")+"  ·  "+p.duration()/1000d+"s  ▶",false,()->{tab=1;draw();});
         if(token!=null)button(body,p.model,false,()->async(()->{
@@ -289,6 +296,21 @@ public class MainActivity extends Activity {
         var input=field(root,t("Describe an edit","תיאור העריכה"),draft);
         button(root,t("Apply","ביצוע"),true,()->{
             draft=input.getText().toString().trim();if(draft.isEmpty())return;
+            if(draft.equalsIgnoreCase("remove pauses")||draft.equals("הסרת הפסקות")){
+                var target=p.clips.get(selected);
+                async(()->{
+                    var analysis=AudioScan.analyze(this,target);
+                    return ()->{
+                        if(analysis.cuts.isEmpty()){note(t("No pauses above 800 ms","לא נמצאו הפסקות"));return;}
+                        var next=analysis.ripple(p,selected);
+                        long removed=p.duration()-next.stream().mapToLong(Project.Clip::length).sum();
+                        confirm(t("Remove pauses? ","להסיר הפסקות? ")+analysis.cuts.size()+"  ·  "+removed/1000d+"s",()->{
+                            p.commit(next);p.chat.add(draft+"\n✓ −"+removed+" ms");draft="";save();draw();
+                        });
+                    };
+                });
+                return;
+            }
             var local=Project.command(draft,selected);
             if(!local.isEmpty()){applyPlan(local);return;}
             if(token==null){note(t("Unknown command. Cloud planning requires sign-in.","פקודה לא מוכרת. יש להתחבר לתכנון בענן."));return;}

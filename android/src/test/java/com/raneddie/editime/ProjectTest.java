@@ -25,4 +25,14 @@ public class ProjectTest {
         p.apply(Project.command("duplicate",0));p.apply(Project.command("caption שלום",1));
         assertEquals("",p.clips.get(0).caption);assertEquals("שלום",p.clips.get(1).caption);
     }
+    @Test public void pauseRemoval(){
+        var scan=new Pauses();
+        for(int i=0;i<10500;i++)scan.sample(i,(short)((i>=2000&&i<4000)||(i>=7000&&i<7300)?0:6000));
+        scan.finish(10500);
+        assertEquals(1,scan.cuts.size());
+        p.commit(scan.ripple(p,0));
+        assertEquals(8820,p.duration());assertEquals(2160,p.clips.get(0).end);
+        assertEquals(3840,p.clips.get(1).start);
+        p.undo(false);assertEquals(10500,p.duration());
+    }
 }
