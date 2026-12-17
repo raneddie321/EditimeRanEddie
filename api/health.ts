@@ -1,1 +1,3 @@
-export default function health(){return Response.json({service:"editime",version:1})}
+export function GET() {
+  return Response.json({ service: "editime", version: 1 });
+}

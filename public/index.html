@@ -1,46 +1,185 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Editime — Video editing for Android</title>
-<meta name="description" content="A first look at Editime. Cut clips with text commands, fine-tune your timeline and export on Android.">
-<meta property="og:image" content="/wave.webp"><link rel="icon" href="/icon.svg">
-<link rel="stylesheet" href="/style.css"><script defer src="/site.js"></script></head>
-<body>
-<main>
-<section id="overview">
-<div class="photos"><img src="wave.webp" fetchpriority="high" alt="Surfer carving across a wave at sunset"><img src="peak.webp" alt="Skier descending a snowy ridge" class="hidden"></div>
-<header><a class="brand" href="#overview"><img src="icon.svg" alt="">Editime</a>
-<nav><a href="#workflow">Workflow</a><a href="#features">Features</a><a href="#faq">FAQ</a></nav>
-<a class="light pill" href="#android">Get Editime <span aria-hidden="true">↗</span></a></header>
-<div class="intro">
-<h1>Your footage.<br>Your edit.</h1>
-<p>Video editing for Android. Describe a cut, refine<br class="desktop"> it by hand and export on your device.</p>
-<a class="pill blue" href="#workflow">Explore Editime <span aria-hidden="true">↓</span></a>
-</div>
-<div class="rail">
-<button class="swap" aria-label="Previous scene">←</button>
-<div class="frames" aria-label="Select cover photo"><button aria-label="Surf" aria-pressed="true"></button><button aria-label="Snow" aria-pressed="false"></button></div>
-<button class="swap" aria-label="Next scene">→</button>
-</div>
-</section>
-<section id="workflow">
-<div class="stage"><div class="shot"><img src="wave.webp" alt="Example cover photo"><strong>FIRST LIGHT</strong></div></div>
-<div class="steps">
-<article><small>01 &nbsp; / &nbsp; Chat</small><h2>Start with a sentence.</h2><p>Try “trim first 2s and mute”. Editime applies both commands to the selected clip. A short list of commands works offline.</p></article>
-<article><small>02 &nbsp; / &nbsp; Edit</small><h2>Find the frame.</h2><p>Split a clip, change the order or switch to black and white. Undo brings back the previous cut.</p></article>
-<article><small>03 &nbsp; / &nbsp; Export</small><h2>Keep the original.</h2><p>Review your changes, add a caption and save a separate MP4. Your source stays where it is.</p></article>
-</div>
-</section>
-<section id="features" class="block"><small>Inside the Android build</small><h2>One timeline.</h2>
-<div class="columns"><div><h3>Local editing</h3><p>Import video, trim, rotate, duplicate and mute clips without uploading your footage.</p></div>
-<div><h3>English and Hebrew</h3><p>Switch the interface language. Add a caption to a clip in either language.</p></div>
-<div><h3>AI planning · Upcoming</h3><p>We’re connecting cloud models to the editor so you can review a proposed sequence of edits before applying it.</p></div></div>
-</section>
-<section id="android" class="block"><img width="84" src="/icon.svg" alt=""><h2>Coming to Android.</h2><p>Editime is in development for phones and tablets.<br>Google Play downloads and pricing are pending.</p></section>
-<section id="faq" class="block"><h2>Questions</h2>
-<details><summary>Can I try Editime today?</summary><p>Public downloads haven’t opened yet. This page previews development features. The surf and snow images are original promotional artwork.</p></details>
-<details><summary>Do I need an internet connection?</summary><p>The development build supports offline projects and direct commands. Account sync and cloud planning will need a connection.</p></details>
-<details><summary>What can I export?</summary><p>The current Android build targets H.264 MP4 with AAC for audio. Available sizes and performance depend on your device and footage. Device testing is underway.</p></details>
-<details><summary>How can I get help?</summary><p>Manage your identity at <a href="https://id.raneddie.com/account">RanEddie ID</a>. For development issues, use the <a href="https://github.com/raneddie321/EditimeRanEddie/issues">repository tracker</a> if you have access. Keep private footage and account details out of reports.</p></details>
-</section></main>
-<footer><a class="brand" href="#overview"><img src="/icon.svg" alt="">Editime</a><a href="/legal.html#privacy">Privacy</a><a href="/legal.html#terms">Terms</a></footer>
-</body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Editime — Video editing for Android</title>
+    <meta
+      name="description"
+      content="A first look at Editime. Cut clips with text commands, fine-tune your timeline and export on Android."
+    />
+    <meta property="og:image" content="/wave.webp" />
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/site.js"></script>
+  </head>
+  <body>
+    <main>
+      <section id="overview">
+        <div class="photos">
+          <img
+            src="wave.webp"
+            fetchpriority="high"
+            alt="Surfer carving across a wave at sunset"
+          /><img
+            src="peak.webp"
+            alt="Skier descending a snowy ridge"
+            class="hidden"
+          />
+        </div>
+        <header>
+          <a class="brand" href="#overview"
+            ><img src="icon.svg" alt="" />Editime</a
+          >
+          <nav>
+            <a href="#workflow">Workflow</a><a href="#features">Features</a
+            ><a href="#faq">FAQ</a>
+          </nav>
+          <a class="light pill" href="#android"
+            >Get Editime
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18">
+              <path
+                d="M3 15L15 3M4 3H15V14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              /></svg
+          ></a>
+        </header>
+        <div class="intro">
+          <h1>Your footage.<br />Your edit.</h1>
+          <p>
+            Video editing for Android. Describe a cut, refine<br
+              class="desktop"
+            />
+            it by hand and export on your device.
+          </p>
+          <a class="pill blue" href="#workflow"
+            >Explore Editime <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <div class="rail">
+          <button class="swap" aria-label="Previous scene">←</button>
+          <div class="frames" aria-label="Select cover photo">
+            <button aria-label="Surf" aria-pressed="true"></button
+            ><button aria-label="Snow" aria-pressed="false"></button>
+          </div>
+          <button class="swap" aria-label="Next scene">→</button>
+        </div>
+      </section>
+      <section id="workflow">
+        <div class="stage">
+          <div class="shot">
+            <img src="wave.webp" alt="Example cover photo" /><strong
+              >FIRST LIGHT</strong
+            >
+          </div>
+        </div>
+        <div class="steps">
+          <article>
+            <small>01 &nbsp; / &nbsp; Chat</small>
+            <h2>Start with a sentence.</h2>
+            <p>
+              Try “trim first 2s and mute”. Editime applies both commands to the
+              selected clip. A short list of commands works offline.
+            </p>
+          </article>
+          <article>
+            <small>02 &nbsp; / &nbsp; Edit</small>
+            <h2>Find the frame.</h2>
+            <p>
+              Split a clip, change the order or switch to black and white. Undo
+              brings back the previous cut.
+            </p>
+          </article>
+          <article>
+            <small>03 &nbsp; / &nbsp; Export</small>
+            <h2>Keep the original.</h2>
+            <p>
+              Review your changes, add a caption and save a separate MP4. Your
+              source stays where it is.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="features" class="block">
+        <small>Inside the Android build</small>
+        <h2>One timeline.</h2>
+        <div class="columns">
+          <div>
+            <h3>Local editing</h3>
+            <p>
+              Import video, trim, rotate, duplicate and mute clips without
+              uploading your footage.
+            </p>
+          </div>
+          <div>
+            <h3>English and Hebrew</h3>
+            <p>
+              Switch the interface language. Add a caption to a clip in either
+              language.
+            </p>
+          </div>
+          <div>
+            <h3>AI planning · Upcoming</h3>
+            <p>
+              We’re connecting cloud models to the editor so you can review a
+              proposed sequence of edits before applying it.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section id="android" class="block">
+        <img width="84" src="/icon.svg" alt="" />
+        <h2>Coming to Android.</h2>
+        <p>
+          Editime is in development for phones and tablets.<br />Google Play
+          downloads and pricing are pending.
+        </p>
+      </section>
+      <section id="faq" class="block">
+        <h2>Questions</h2>
+        <details>
+          <summary>Can I try Editime today?</summary>
+          <p>
+            Public downloads haven’t opened yet. This page previews development
+            features. The surf and snow images are original promotional artwork.
+          </p>
+        </details>
+        <details>
+          <summary>Do I need an internet connection?</summary>
+          <p>
+            The development build supports offline projects and direct commands.
+            Account sync and cloud planning will need a connection.
+          </p>
+        </details>
+        <details>
+          <summary>What can I export?</summary>
+          <p>
+            The current Android build targets H.264 MP4 with AAC for audio.
+            Available sizes and performance depend on your device and footage.
+            Device testing is underway.
+          </p>
+        </details>
+        <details>
+          <summary>How can I get help?</summary>
+          <p>
+            Manage your identity at
+            <a href="https://id.raneddie.com/account">RanEddie ID</a>. For
+            development issues, use the
+            <a href="https://github.com/raneddie321/EditimeRanEddie/issues"
+              >repository tracker</a
+            >
+            if you have access. Keep private footage and account details out of
+            reports.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#overview"><img src="/icon.svg" alt="" />Editime</a
+      ><a href="/legal.html#privacy">Privacy</a
+      ><a href="/legal.html#terms">Terms</a>
+    </footer>
+  </body>
+</html>
