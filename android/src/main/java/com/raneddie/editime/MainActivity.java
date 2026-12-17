@@ -301,13 +301,14 @@ public class MainActivity extends Activity {
     soft = dark ? 0xff272930 : 0xffeceef3;
     root = box(null, false);
     root.setBackgroundColor(paper);
+    root.setPadding(dp(16), dp(12), dp(16), dp(12));
     root.setLayoutDirection(he ? 1 : 0);
     root.setOnApplyWindowInsetsListener(
         (v, in) -> {
           v.setPadding(
-              dp(12) + in.getSystemWindowInsetLeft(),
+              dp(16) + in.getSystemWindowInsetLeft(),
               in.getSystemWindowInsetTop() + dp(8),
-              dp(12) + in.getSystemWindowInsetRight(),
+              dp(16) + in.getSystemWindowInsetRight(),
               in.getSystemWindowInsetBottom() + dp(8));
           return in;
         });
@@ -345,20 +346,27 @@ public class MainActivity extends Activity {
       fill(title);
       button(top, t("Export", "ייצוא"), true, this::export);
       var tabs = box(root, true);
+      surface(tabs, soft);
+      tabs.setPadding(dp(4), dp(4), dp(4), dp(4));
       String[] names = {
         t("Chat", "שיחה"), t("Video", "וידאו"), t("Edit", "עריכה"), t("More", "עוד")
       };
       for (int i = 0; i < 4; i++) {
         int n = i;
-        fill(
+        var item =
             button(
                 tabs,
                 names[i],
-                tab == i,
+                false,
                 () -> {
                   tab = n;
                   draw();
-                }));
+                });
+        fill(item);
+        if (tab == i) {
+          surface(item, dark ? 0xff494c55 : Color.WHITE);
+          item.setTextColor(dark ? Color.WHITE : blue);
+        }
       }
     }
     var frame = box(root, true);
@@ -378,18 +386,36 @@ public class MainActivity extends Activity {
       var hero = new ImageView(this);
       hero.setImageResource(R.drawable.wave);
       hero.setScaleType(ImageView.ScaleType.CENTER_CROP);
-      body.addView(hero, -1, dp(240));
-      label(body, t("Make the cut.", "זמן לערוך."), 34);
-      label(body, t("Edit video on your device.", "עריכת וידאו במכשיר שלך."), 17);
-      button(body, "RanEddie ID  →", true, this::login);
+      var wide = getResources().getConfiguration().screenWidthDp >= 760;
+      body.setPadding(dp(4), dp(wide ? 64 : 28), dp(4), dp(24));
+      var panel = body;
+      if (wide) {
+        var row = box(body, true);
+        panel = box(row, false);
+        row.addView(hero);
+        fill(panel);
+        fill(hero);
+        panel.setPadding(dp(16), dp(24), dp(36), dp(24));
+        hero.getLayoutParams().height = dp(424);
+      } else body.addView(hero, -1, dp(275));
+      surface(hero, soft);
+      hero.setClipToOutline(true);
+      label(panel, t("Make the cut.", "זמן לערוך."), wide ? 44 : 36).setPadding(0, dp(32), 0, 0);
+      label(panel, t("Edit video on your device.", "עריכת וידאו במכשיר שלך."), 19)
+          .setPadding(0, dp(6), 0, dp(34));
+      var login =
+          button(
+              panel, t("Continue with RanEddie ID   →", "המשך עם RanEddie ID"), true, this::login);
+      surface(login, ink);
+      login.setTextColor(paper);
       label(
-          body,
+          panel,
           t(
               "Account access awaits registration by RanEddie ID.",
               "החיבור ממתין לרישום בשירות החשבון."),
           14);
       button(
-          body,
+          panel,
           t("Continue offline", "המשך ללא חיבור"),
           false,
           () -> {
@@ -849,15 +875,42 @@ public class MainActivity extends Activity {
   }
 
   void chat() {
+    int inset = dp(Math.max(0, (getResources().getConfiguration().screenWidthDp - 920) / 2));
+    body.setPadding(inset, dp(20), inset, dp(12));
     label(body, t("Editing ", "עריכת ") + p.clips.get(selected).label, 22);
-    label(
-        body,
-        t("Local commands in English", "פקודות מקומיות באנגלית")
-            + "\n"
-            + "“trim first 2s and mute”  ·  “split at 3s”\n"
-            + "“remove pauses”  ·  “mono”  ·  “rotate”  ·  “caption שלום”",
-        15);
-    for (String line : p.chat) label(body, line, 16);
+    if (p.chat.isEmpty()) {
+      label(body, t("Try an offline command", "נסו פקודה מקומית"), 16);
+      for (String example :
+          List.of("trim first 1s and mute", "split at 3s", "remove pauses", "caption שלום")) {
+        var entry =
+            button(
+                body,
+                example,
+                false,
+                () -> {
+                  draft = example;
+                  draw();
+                });
+        entry.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+      }
+    }
+    for (String line : p.chat) {
+      String[] parts = line.split("\n✓ ", 2);
+      var request = label(body, parts[0], 16);
+      surface(request, soft);
+      request.setPadding(dp(16), dp(12), dp(16), dp(12));
+      var layout = (LinearLayout.LayoutParams) request.getLayoutParams();
+      layout.gravity = Gravity.END;
+      layout.setMargins(dp(12), dp(18), dp(4), dp(8));
+      if (parts.length == 2) {
+        var executed =
+            label(
+                body,
+                "✓  " + parts[1].replace("trimStart", "Trim start").replace("trimEnd", "Trim end"),
+                16);
+        executed.setPadding(dp(4), dp(14), dp(4), dp(18));
+      }
+    }
     button(
         body,
         t("Preview", "תצוגה") + "  ·  " + p.duration() / 1000d + "s  ▶",
@@ -891,9 +944,24 @@ public class MainActivity extends Activity {
                                 })
                             .show();
                   }));
-    var input = field(root, t("Describe an edit", "תיאור העריכה"), draft);
+    var composer = box(root, true);
+    surface(composer, soft);
+    composer.setPadding(dp(4), dp(4), dp(4), dp(4));
+    var input = field(composer, t("Describe an edit", "תיאור העריכה"), draft);
+    fill(input);
+    input.setMaxLines(4);
+    input.addTextChangedListener(
+        new android.text.TextWatcher() {
+          public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+
+          public void onTextChanged(CharSequence s, int a, int b, int c) {
+            draft = s.toString();
+          }
+
+          public void afterTextChanged(android.text.Editable e) {}
+        });
     button(
-        root,
+        composer,
         t("Apply", "ביצוע"),
         true,
         () -> {
