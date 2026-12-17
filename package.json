@@ -1,0 +1,20 @@
+{
+  "name": "editime",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node --check public/site.js",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "postgres": "^4.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}
